@@ -5,7 +5,7 @@ import { CtaBand, PageHero } from "@/components/ui";
 import { getProducts } from "@/lib/products";
 import { catalog, photo } from "@/lib/store";
 
-export const metadata: Metadata = { title: "Shop all furniture", description: "Browse our full range of office, seating, café, study, home and decor furniture." };
+export const metadata: Metadata = { title: "Shop all furniture", description: "Browse office, study, home, café, institutional and outdoor furniture from Afzal Enterprises, with prices in PKR and delivery across Pakistan.", alternates: { canonical: "/shop" } };
 
 export default async function ShopPage({ searchParams }: { searchParams: Promise<{ q?: string | string[] }> }) {
   const { q } = await searchParams;

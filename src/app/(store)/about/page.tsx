@@ -4,7 +4,7 @@ import { ArrowRight, Award, Hammer, HeartHandshake, Leaf, Quote, Ruler, Wrench }
 import { CtaBand, PageHero, SectionHeading } from "@/components/ui";
 import { photo, sectors, site, stats } from "@/lib/store";
 
-export const metadata: Metadata = { title: "About us", description: `The story behind ${site.name} — furniture designed and built in Pakistan.` };
+export const metadata: Metadata = { title: "About us", description: `${site.name} designs and builds office, home and commercial furniture in our own Lahore workshop. Learn about our craftsmen and quality checks.`, alternates: { canonical: "/about" } };
 
 const values = [
   { icon: Hammer, title: "Made in-house", text: "Our own factory and craftsmen, so we control quality from raw timber to final finish." },

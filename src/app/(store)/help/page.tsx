@@ -4,7 +4,7 @@ import { Banknote, HelpCircle, RotateCcw, ShieldCheck, Truck } from "lucide-reac
 import { CtaBand, PageHero } from "@/components/ui";
 import { faqs } from "@/lib/store";
 
-export const metadata: Metadata = { title: "Help & FAQs", description: "Delivery, installation, warranty, returns and payment information." };
+export const metadata: Metadata = { title: "Help & FAQs", description: "Answers about furniture delivery, installation, ordering, payment, warranty and returns at Afzal Enterprises.", alternates: { canonical: "/help" } };
 
 const topics = [
   { id: "delivery", icon: Truck, title: "Delivery & installation", points: ["Delivery fee depends on your order.", "Installation charges depend on your order.", "Nationwide delivery through trusted cargo partners — the charges are confirmed before dispatch."] },

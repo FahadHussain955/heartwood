@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Award, BadgeCheck, Building2, Hammer, Quote, Star, Wrench } from "lucide-react";
 import { HeroSlider } from "@/components/hero-slider";
@@ -7,13 +8,39 @@ import { Testimonials } from "@/components/testimonials";
 import { SectionHeading } from "@/components/ui";
 import { getProducts } from "@/lib/products";
 import { getProjects, projectCover, sized } from "@/lib/projects";
-import { getProduct, homeTiles, photo, productDetails, productHref, productsIn, promos, sectors, site, slides, stats } from "@/lib/store";
+import { getProduct, homeTiles, photo, productDetails, productHref, productsIn, promos, sectors, showrooms, site, slides, stats } from "@/lib/store";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
+
+const siteUrl = "https://www.afzalenterprises.pk";
+
+// Tells Google the business name, logo, address and social profiles.
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "WebSite", "@id": `${siteUrl}/#website`, url: `${siteUrl}/`, name: site.name, publisher: { "@id": `${siteUrl}/#business` } },
+    {
+      "@type": "FurnitureStore",
+      "@id": `${siteUrl}/#business`,
+      name: site.name,
+      url: `${siteUrl}/`,
+      logo: `${siteUrl}/icon.png`,
+      image: `${siteUrl}/icon.png`,
+      telephone: `+${site.whatsapp}`,
+      email: site.email,
+      address: { "@type": "PostalAddress", streetAddress: "Plot 405 Road, near Sharif Medical Complex Road, Jati Umrah, Makhdoom Colony", addressLocality: showrooms[0].city, postalCode: "54000", addressCountry: "PK" },
+      openingHoursSpecification: { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], opens: "10:00", closes: "20:00" },
+      sameAs: site.social.map((social) => social.url),
+    },
+  ],
+};
 
 export default async function Home() {
   const [products, projects] = await Promise.all([getProducts(), getProjects()]);
   const featured = products.find((product) => product.featured) ?? getProduct(products, "black-leather-high-back-executive-chair") ?? products[0];
   const featuredInfo = featured && productDetails(featured);
   return <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
     <HeroSlider slides={slides} />
 
     <section className="intro">

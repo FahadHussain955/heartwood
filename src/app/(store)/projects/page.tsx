@@ -5,7 +5,7 @@ import { CtaBand, PageHero, SectionHeading } from "@/components/ui";
 import { getProjects, projectCover, sized } from "@/lib/projects";
 import { sectors } from "@/lib/store";
 
-export const metadata: Metadata = { title: "Projects", description: "Offices, cafés and restaurants we have furnished across Pakistan." };
+export const metadata: Metadata = { title: "Projects", description: "See offices, cafés and restaurants furnished by Afzal Enterprises across Pakistan, from layout and manufacturing to installation.", alternates: { canonical: "/projects" } };
 
 const process = [
   { icon: ClipboardList, title: "Brief & site visit", text: "We visit your space, take measurements and understand how your team works." },

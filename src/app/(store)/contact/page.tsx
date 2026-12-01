@@ -4,7 +4,7 @@ import { ContactForm } from "@/components/contact-form";
 import { PageHero } from "@/components/ui";
 import { faqs, showrooms, site, telLink, whatsappLink } from "@/lib/store";
 
-export const metadata: Metadata = { title: "Contact us", description: "Visit our Lahore showroom or send us your requirements for a free quotation." };
+export const metadata: Metadata = { title: "Contact us", description: `Contact ${site.name} in Lahore on ${site.phone}. Visit our showroom, WhatsApp us or send your requirements for a free furniture quotation.`, alternates: { canonical: "/contact" } };
 
 export default function ContactPage() {
   return <>

@@ -13,7 +13,6 @@ export const site = {
   whatsapp: "923174892190",
   email: "Afzalenterprises144@gmail.com",
   hours: "Mon – Sat, 10:00 am – 8:00 pm",
-  freeDeliveryFrom: 50000,
   social: [
     { name: "Instagram", url: "https://www.instagram.com/afzal_enterprises_official?stkn=MmNxNjV4aGE5b3dj&utm_source=qr" },
     { name: "Facebook", url: "https://www.facebook.com/share/1Dhk4QUQM4/?mibextid=wwXIfr" },

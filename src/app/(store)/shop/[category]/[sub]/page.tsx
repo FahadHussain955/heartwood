@@ -16,7 +16,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { category, sub } = await params;
   const range = getSubcategory(category, sub);
-  return range ? { title: range.name, description: range.blurb } : {};
+  return range ? { title: range.name, description: range.blurb, alternates: { canonical: `/shop/${category}/${sub}` } } : {};
 }
 
 export default async function SubcategoryPage({ params }: Props) {

@@ -10,7 +10,7 @@ type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const project = (await getProjects()).find((item) => item.id === slug);
-  return project ? { title: `${project.title} — ${project.place}`, description: project.summary } : {};
+  return project ? { title: `${project.title} — ${project.place}`, description: project.summary, alternates: { canonical: `/projects/${encodeURIComponent(project.id)}` } } : {};
 }
 
 export default async function ProjectPage({ params }: Props) {

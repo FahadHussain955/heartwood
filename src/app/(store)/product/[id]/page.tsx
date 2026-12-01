@@ -12,7 +12,7 @@ type Props = { params: Promise<{ id: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const product = getProduct(await getProducts(), (await params).id);
-  return product ? { title: product.name, description: `${product.name} — ${product.type}. ${money(product.price)} with free delivery in Lahore.` } : {};
+  return product ? { title: product.name, description: `${product.name} — ${product.type}. ${money(product.price)} Delivery fee depends on your order.`, alternates: { canonical: `/product/${encodeURIComponent(product.id)}` } } : {};
 }
 
 export default async function ProductPage({ params }: Props) {
